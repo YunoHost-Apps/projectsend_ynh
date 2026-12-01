@@ -26,7 +26,16 @@ ynh_setup_source --dest_dir="$install_dir"
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
 
-ynh_config_add --template="sys.config.php" --destination="$install_dir/includes/sys.config.php"
+ynh_config_add --template="env.example" --destination="$install_dir/.env"
+
+#=================================================
+# FINAL PROJECTSEND INSTALL
+#=================================================
+ynh_script_progression "Install $app"
+
+pushd $install_dir
+	php$php_version artisan migrate --force
+popd
 
 #=================================================
 # SYSTEM CONFIGURATION
