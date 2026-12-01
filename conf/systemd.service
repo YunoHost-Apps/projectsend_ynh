@@ -1,0 +1,13 @@
+[Unit]
+Description=ProjectSend queue worker
+After=network.target
+
+[Service]
+User=__APP__
+Group=__APP__
+Restart=always
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=/usr/bin/php__PHP_VERSION__ artisan queue:work  --queue=default,zips --tries=3 --backoff=3
+
+[Install]
+WantedBy=multi-user.target
