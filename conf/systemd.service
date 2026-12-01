@@ -3,7 +3,7 @@ Description=ProjectSend queue worker
 After=network.target
 
 [Service]
-User__APP__
+User=__APP__
 Group=__APP__
 Restart=always
 WorkingDirectory=__INSTALL_DIR__
